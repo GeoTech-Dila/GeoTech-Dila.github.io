@@ -9,9 +9,17 @@
 <link rel="preload" href="assets/portfolio-book/hand-left-v2.webp?v=20260823-2" as="image">
 <link rel="preload" href="assets/portfolio-book/hand-grab-left-v2.webp?v=20260823-2" as="image">
 <link rel="stylesheet" href="styles.css?v=20261130-1">
-</head>
+<style>
+#country-study{cursor:pointer;border:1px solid #91a799;border-left:3px solid #df604a;border-radius:6px}
+#country-study span{font-size:12px;letter-spacing:.04em;font-weight:700;text-transform:none}
+#country-study[aria-pressed=true],#country-study:hover{background:#294639;border-color:#a6cfb5}
+#country-study:focus-visible{outline:3px solid #ff966c;outline-offset:3px}
+#turkey-study-map.country-wide .province-path:not(.is-worked){fill:#456453;stroke:#91aa99}
+#turkey-study-map.country-wide .province-path.is-worked{fill:#bb503c}
+@media(max-width:600px){#country-study{top:6px;left:6px;padding:5px 7px}#country-study strong{font-size:16px}#country-study span{font-size:11px}}
+</style></head>
 <body>
-  <header class="site-header"><a class="brand" href="#top" aria-label="GeoTech.D ana sayfa"><span class="brand-mark" aria-hidden="true">GeoTech<span class="brand-dot">.D</span></span></a><nav aria-label="Ana menü"><a href="#career-map">Harita</a><a href="/yuksekogretim-atlasi.html" title="Türkiye Yükseköğretim Mekânsal Atlası">Atlas</a><a href="https://github.com/GeoTech-Dila" target="_blank" rel="noreferrer">GitHub</a><button class="nav-portfolio" type="button" data-open-book>Portfolyo</button><button class="nav-cv" type="button" data-open-cv-dialog>CV</button></nav><button class="theme-toggle" type="button" aria-label="Temayı değiştir" title="Temayı değiştir"><span aria-hidden="true">◐</span></button></header>
+  <header class="site-header"><a class="brand" href="#top" aria-label="GeoTech.D ana sayfa"><span class="brand-mark" aria-hidden="true">GeoTech<span class="brand-dot">.D</span></span></a><nav aria-label="Ana menü"><a href="#career-map">Harita</a><a href="https://github.com/GeoTech-Dila" target="_blank" rel="noreferrer">GitHub</a><button class="nav-portfolio" type="button" data-open-book>Portfolyo</button><button class="nav-cv" type="button" data-open-cv-dialog>CV</button></nav><button class="theme-toggle" type="button" aria-label="Temayı değiştir" title="Temayı değiştir"><span aria-hidden="true">◐</span></button></header>
   <dialog class="cv-picker" id="cv-picker" aria-labelledby="cv-picker-title">
     <div class="cv-picker-shell">
       <header class="cv-picker-topbar"><span>GeoTech.D / CV ARŞİVİ</span><strong>03 DOSYA</strong><button type="button" data-close-cv-dialog aria-label="CV seçim penceresini kapat" title="Kapat">×</button></header>
@@ -238,16 +246,16 @@
     <section class="game-section is-locked projects section" id="projeler" data-zone="projects" hidden><div class="section-label">05 / Seçili çalışmalar</div>
 <div class="section-heading">
 <h2>Veriyle şekillenen projeler</h2>
-<p>Analiz paftalarından canlı haritalara uzanan seçili veri ve planlama çalışmaları.<br><strong>Türkiye Yükseköğretim Mekânsal Atlası</strong> · <a style="color:inherit;text-decoration:underline" href="/yuksekogretim-atlasi.html#video">Videoyu izle</a> · <a style="color:inherit;text-decoration:underline" href="https://github.com/GeoTech-Dila/yuksekogretim-atlasi">GitHub ↗</a></p>
+<p>Analiz paftalarından canlı haritalara uzanan seçili veri ve planlama çalışmaları.</p>
 </div>
 <div class="project-view-switch" role="tablist" aria-label="Proje görünümü">
   <button class="is-active" type="button" role="tab" aria-selected="true" aria-controls="study-map-view" data-project-view="map">Çalışma haritası</button>
   <button type="button" role="tab" aria-selected="false" aria-controls="project-reel-view" data-project-view="projects">Proje akışı</button>
 </div>
 <div class="study-map-panel" id="study-map-view" role="tabpanel" data-project-view-panel="map">
-  <div class="study-map-copy"><p class="map-kicker">Çalışma coğrafyası</p><h3>Veri ürettiğim ve çalıştığım kentler</h3><p>Haritadaki vurgulu illerden birini seçerek o kentteki çalışma deneyimimi ve ürettiğim projeleri keşfet.</p></div>
+  <div class="study-map-copy"><p class="map-kicker">Çalışma coğrafyası</p><h3>Türkiye genelinde ve kentlerde çalışmalarım</h3><p>81 ili kapsayan çalışmam için Tüm Türkiye’yi, yerel projelerim için haritadaki dört şehirden birini seç.</p></div>
   <div class="study-map-layout">
-    <div class="turkey-map-shell"><div class="map-stat" aria-hidden="true"><strong>04</strong><span>çalışma<br>kenti</span></div><div class="map-north" aria-hidden="true"><span>↑</span>N</div><svg id="turkey-study-map" viewBox="0 0 1100 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Çalışılan şehirleri gösteren interaktif Türkiye haritası"><g class="province-layer"></g><g class="city-marker-layer"></g></svg><a class="map-source" href="https://github.com/alpers/Turkey-Maps-GeoJSON" target="_blank" rel="noreferrer">İl sınırları: açık veri ↗</a></div>
+    <div class="turkey-map-shell"><button type="button" id="country-study" class="map-stat" aria-pressed="true" aria-controls="city-story-title city-story-actions"><strong>81</strong><span>Tüm Türkiye</span></button><div class="map-north" aria-hidden="true"><span>↑</span>N</div><svg id="turkey-study-map" viewBox="0 0 1100 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Türkiye geneli ve dört şehirdeki projeler"><g class="province-layer"></g><g class="city-marker-layer"></g></svg><a class="map-source" href="https://github.com/alpers/Turkey-Maps-GeoJSON" target="_blank" rel="noreferrer">İl sınırları: açık veri ↗</a></div>
     <article class="city-story" aria-live="polite"><span id="city-story-index">01 / 04</span><h3 id="city-story-title">İzmir</h3><p id="city-story-type">Mekânsal analiz · Planlama · Araştırma</p><p id="city-story-text">Kentsel ısı adası, yaya gölgelenmesi ve Selçuk planlama analizlerinin yanında profesyonel şehir planlama çalışmalarını yürüttüğüm ana çalışma alanı.</p><div class="city-story-tools" id="city-story-tools"><span>QGIS</span><span>GEE</span><span>CityEngine</span></div><div class="city-story-actions" id="city-story-actions"><button type="button" data-open-project="heat-island-dialog">TÜBİTAK projesini aç ↗</button></div></article>
   </div>
 </div>
@@ -469,6 +477,6 @@
 </div>
 <p>© <span id="year"></span> Rabia Dila Öztürk</p>
 </div></section>
-  </main><script src="assets/three.min.js"></script><script src="portfolio-book.js?v=20260825-20"></script><script src="city-3d.js?v=20260902-2"></script><script src="hero-smart-city.js?v=20260824-10"></script><script src="assets/turkey-provinces.js"></script><script src="script.js?v=20261130-1"></script>
+  </main><script src="assets/three.min.js"></script><script src="portfolio-book.js?v=20260825-20"></script><script src="city-3d.js?v=20260902-2"></script><script src="hero-smart-city.js?v=20260824-10"></script><script src="assets/turkey-provinces.js"></script><script src="script.js?v=tr81-1"></script>
 </body>
 </html>
