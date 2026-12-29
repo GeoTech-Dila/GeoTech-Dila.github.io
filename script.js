@@ -230,8 +230,19 @@ if (turkeyMap && window.TURKEY_PROVINCES) {
     }).join('') + 'Z').join('')).join('');
   }
 
+  const countryButton = document.getElementById('country-study');
+  const nationalStudy = {
+    index: '81 İL / ÜLKE GENELİ',
+    type: 'Yükseköğretim · Kampüs alanları · Nüfus',
+    text: 'Üniversite merkezlerini, kampüs arazilerini ve genç nüfusu 81 ilde karşılaştırdım. Haritalarda genç başına düşen alanı ve illerin Türkiye ortalamasına göre durumunu inceleyebilirsin.',
+    tools: ['Python', 'GeoPandas', 'OpenStreetMap', 'TÜİK'],
+    actions: '<a href="/yuksekogretim-atlasi.html#video">Videoyu izle ↗</a><a href="/yuksekogretim-atlasi.html#paftalar">11 haritayı incele ↗</a><a href="https://github.com/GeoTech-Dila/yuksekogretim-atlasi" target="_blank" rel="noopener noreferrer">Kodlar ve veriler ↗</a>'
+  };
   function selectStudyCity(cityName) {
-    const city = studyCities[cityName];
+    const nationwide = cityName === 'Tüm Türkiye';
+    const city = nationwide ? nationalStudy : studyCities[cityName];
+    turkeyMap.classList.toggle('country-wide', nationwide);
+    countryButton?.setAttribute('aria-pressed', String(nationwide));
     if (!city) return;
     const cityStory = document.querySelector('.city-story');
     document.getElementById('city-story-index').textContent = city.index;
@@ -295,7 +306,8 @@ if (turkeyMap && window.TURKEY_PROVINCES) {
     }
   });
 
-  selectStudyCity('İzmir');
+  countryButton?.addEventListener('click', () => selectStudyCity('Tüm Türkiye'));
+  selectStudyCity(countryButton ? 'Tüm Türkiye' : 'İzmir');
 }
 
 const gameZones = ['about', 'university', 'experience', 'experience2', 'projects', 'certificates', 'contact'];
